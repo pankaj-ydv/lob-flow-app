@@ -1,0 +1,126 @@
+<!-- Stepper -->
+<div class="stepper-wrapper">
+    <div class="stepper-container mb-3">
+      <div *ngFor="let step of steps; let i = index" class="step-wrapper">
+        <div 
+          class="step-circle"
+          [ngClass]="{
+            'active': currentStep === i,
+            'completed': currentStep > i
+          }">
+          <i *ngIf="currentStep > i" class="bi bi-check-lg"></i>
+          <i *ngIf="currentStep <= i" class="{{ step.icon }}"></i>
+        </div>
+        <div *ngIf="i < steps.length - 1" 
+             class="step-line"
+             [ngClass]="{'completed': currentStep > i}">
+        </div>
+      </div>
+    </div>
+  
+    <div class="text-center mt-2">
+      Step {{ currentStep + 1 }} of {{ steps.length }}: {{ steps[currentStep].title }}
+    </div>
+  </div>
+  
+  <div class="container">
+    <!-- Step 1 -->
+    <div *ngIf="currentStep === 0" class="card p-4 shadow-sm" [formGroup]="lobForm">
+      <h4 class="mb-3"><i class="bi bi-building me-2"></i>Create Line of Business</h4>
+      <div class="mb-3">
+        <label class="form-label">LOB Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="lobName" placeholder="Enter LOB name">
+        <div class="text-danger" *ngIf="f['lobName'].touched && f['lobName'].invalid">
+          LOB Name is required.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email ID <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" formControlName="email" placeholder="Enter email">
+        <div class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">
+          Valid email is required.
+        </div>
+      </div>
+    </div>
+  
+    <!-- Step 2 -->
+    <div *ngIf="currentStep === 1" class="card p-4 shadow-sm" [formGroup]="lobForm">
+      <h4 class="mb-3"><i class="bi bi-gear me-2"></i>Select Service Category</h4>
+      <label class="form-label fw-bold">Select Services <span class="text-danger">*</span></label>
+      <ng-select
+        [items]="serviceOptions"
+        bindLabel="label"
+        bindValue="value"
+        formControlName="services"
+        [multiple]="true"
+        placeholder="Select one or more services"
+        [closeOnSelect]="false"
+        [searchable]="true">
+      </ng-select>
+      <div class="text-danger mt-1" *ngIf="f['services'].touched && f['services'].errors?.['minSelected']">
+        Please select at least one service
+      </div>
+    </div>
+  
+    <!-- Step 3 -->
+    <div *ngIf="currentStep === 2" class="card p-4 shadow-sm" [formGroup]="lobForm">
+      <h4 class="mb-3"><i class="bi bi-people me-2"></i>Service Provider Selection</h4>
+  
+      <ul class="nav nav-tabs">
+        <li class="nav-item" *ngFor="let service of selectedServices; let i = index">
+          <a href="#"
+             class="nav-link"
+             [class.active]="selectedTabIndex === i"
+             (click)="selectTab(i); $event.preventDefault()">
+            {{ service }}
+          </a>
+        </li>
+      </ul>
+  
+      <div class="tab-content border p-3">
+        <div formArrayName="serviceProviders">
+          <div *ngFor="let providerGroup of serviceProvidersArray.controls; let i = index"
+               [class.active]="selectedTabIndex === i"
+               [hidden]="selectedTabIndex !== i"
+               [formGroupName]="i"
+               class="tab-pane">
+  
+            <div class="mb-3">
+              <label class="form-label">Select Provider</label>
+              <select class="form-select" formControlName="provider">
+                <option value="" disabled>Select Provider</option>
+                <option *ngFor="let provider of mockProviders" [value]="provider">{{ provider }}</option>
+              </select>
+              <div class="text-danger" *ngIf="providerGroup.get('provider')?.touched && providerGroup.get('provider')?.invalid">
+                Please select a provider
+              </div>
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label">Weight (%)</label>
+              <input type="number" class="form-control" formControlName="weight" placeholder="0 - 100">
+              <div class="text-danger" *ngIf="providerGroup.get('weight')?.touched && providerGroup.get('weight')?.invalid">
+                Weight must be an integer between 0 and 100
+              </div>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Navigation -->
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-outline-secondary" (click)="prevStep()" [disabled]="currentStep === 0">
+        <i class="bi bi-chevron-left me-1"></i> Previous
+      </button>
+      <button 
+        class="btn"
+        [ngClass]="{'btn-primary': currentStep < steps.length - 1, 'btn-success': currentStep === steps.length - 1}"
+        (click)="nextStep()">
+        {{ currentStep === steps.length - 1 ? 'Create LOB' : 'Next' }}
+        <i *ngIf="currentStep < steps.length - 1" class="bi bi-chevron-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+  

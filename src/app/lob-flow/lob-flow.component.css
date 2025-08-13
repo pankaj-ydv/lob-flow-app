@@ -1,0 +1,128 @@
+
+.stepper-wrapper {
+    padding: 40px;        
+    margin: auto;        
+    max-width: 800px;    
+  }
+  
+  
+  .stepper-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .step-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  
+  .step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    background-color: #e0e0e0;
+    color: #6c757d;
+  }
+  
+  .step-circle.active,
+  .step-circle.completed {
+    background-color: #3b82f6;
+    color: white;
+  }
+  
+  .step-line {
+    width: 90px;
+    height: 2px;
+    background-color: #d1d5db;
+    margin: 0 8px;
+  }
+  
+  .step-line.completed {
+    background-color: #3b82f6;
+  }
+ 
+::ng-deep .ng-dropdown-panel {
+    z-index: 1050 !important; 
+    position: relative !important;
+  }
+  
+ 
+  ::ng-deep .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #aaa;
+    transition: 0.2s;
+  }
+  
+
+  ::ng-deep .ng-select.ng-select-focused .ng-select-container .ng-value-container .ng-placeholder,
+  ::ng-deep .ng-select.ng-select-opened .ng-select-container .ng-value-container .ng-placeholder,
+  ::ng-deep .ng-select .ng-select-container .ng-value-container .ng-placeholder:has(~ .ng-value) {
+    display: none !important;
+  }
+  
+  
+  ::ng-deep .ng-select {
+    width: 100%;
+  }
+  
+  ::ng-deep .ng-select .ng-select-container {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-height: 40px;
+    padding-left: 12px;
+  }
+  
+  ::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  ::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option:hover {
+    background: #f5f5f5;
+  }
+  ::ng-deep .ng-select .ng-value {
+    background-color: rgba(79, 70, 229, 0.1);
+    color: #4f46e5;
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin: 3px;
+    font-weight: 500;
+  }
+ .nav-tabs .nav-link {
+  cursor: pointer;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.card h4 {
+    background: #0000FF;
+    color: #fff;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+    border-radius: 4px 4px 0 0;
+    border: none;
+  }
+  .text-danger {
+    color: #dc3545 !important;
+    font-weight: bold;
+  }
